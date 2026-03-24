@@ -1,0 +1,134 @@
+Training Log - 2026-02-01 16:20:10
+======================================================================
+
+
+======================================================================
+🚀 TRAINING STARTED
+======================================================================
+Time: 2026-02-01 16:20:12
+Epochs: 20, Max Steps: 1140
+  Step    10: loss=2.4904
+  Step    20: loss=2.5179
+  Step    30: loss=2.5710
+  Step    40: loss=2.5417
+  Step    50: loss=2.4743
+  Step    60: loss=2.3352
+  Step    70: loss=2.2767
+  Step    80: loss=2.2980
+  Step    90: loss=2.1278
+  Step   100: loss=2.1041
+  Step   110: loss=2.0296
+  Step   120: loss=1.8977
+  Step   130: loss=1.9927
+  Step   140: loss=2.0062
+  Step   150: loss=1.8823
+  Step   160: loss=1.9185
+  Step   170: loss=1.8699
+  Step   180: loss=1.7913
+  Step   190: loss=1.8376
+  Step   200: loss=1.7392
+  Step   200: eval_loss=1.7053, perplexity=5.50
+  Step   210: loss=1.6995
+  Step   220: loss=1.7043
+  Step   230: loss=1.6592
+  Step   240: loss=1.6467
+  Step   250: loss=1.6029
+  Step   260: loss=1.5698
+  Step   270: loss=1.5720
+  Step   280: loss=1.5338
+  Step   290: loss=1.4631
+  Step   300: loss=1.4917
+  Step   310: loss=1.4684
+  Step   320: loss=1.5417
+  Step   330: loss=1.5845
+  Step   340: loss=1.4335
+  Step   350: loss=1.4326
+  Step   360: loss=1.4375
+  Step   370: loss=1.3878
+  Step   380: loss=1.4049
+  Step   390: loss=1.4107
+  Step   400: loss=1.3723
+  Step   400: eval_loss=1.4777, perplexity=4.38
+  Step   410: loss=1.4157
+  Step   420: loss=1.3158
+  Step   430: loss=1.3347
+  Step   440: loss=1.3802
+  Step   450: loss=1.2846
+  Step   460: loss=1.3331
+  Step   470: loss=1.2837
+  Step   480: loss=1.2718
+  Step   490: loss=1.3930
+  Step   500: loss=1.2421
+  Step   510: loss=1.2825
+  Step   520: loss=1.2903
+  Step   530: loss=1.2166
+  Step   540: loss=1.2451
+  Step   550: loss=1.2496
+  Step   560: loss=1.2877
+  Step   570: loss=1.2175
+  Step   580: loss=1.1212
+  Step   590: loss=1.2663
+  Step   600: loss=1.1881
+  Step   600: eval_loss=1.4238, perplexity=4.15
+  Step   610: loss=1.2514
+  Step   620: loss=1.2132
+  Step   630: loss=1.1605
+  Step   640: loss=1.1797
+  Step   650: loss=1.1150
+  Step   660: loss=1.2206
+  Step   670: loss=1.0947
+  Step   680: loss=1.1576
+  Step   690: loss=1.1088
+  Step   700: loss=1.1241
+  Step   710: loss=1.1399
+  Step   720: loss=1.1255
+  Step   730: loss=1.0846
+  Step   740: loss=1.1417
+  Step   750: loss=1.1165
+  Step   760: loss=1.0687
+  Step   770: loss=1.1250
+  Step   780: loss=1.0671
+  Step   790: loss=1.0588
+  Step   800: loss=1.0874
+  Step   800: eval_loss=1.4056, perplexity=4.08
+  Step   810: loss=1.0279
+  Step   820: loss=1.0965
+  Step   830: loss=1.0947
+  Step   840: loss=1.0638
+  Step   850: loss=1.0566
+  Step   860: loss=1.0435
+  Step   870: loss=0.9676
+  Step   880: loss=1.0739
+  Step   890: loss=1.0590
+  Step   900: loss=1.0186
+  Step   910: loss=1.0652
+  Step   920: loss=1.0664
+  Step   930: loss=1.0352
+  Step   940: loss=1.0359
+  Step   950: loss=0.9633
+  Step   960: loss=1.0183
+  Step   970: loss=1.0558
+  Step   980: loss=1.0066
+  Step   990: loss=1.0252
+  Step  1000: loss=1.0329
+  Step  1000: eval_loss=1.4012, perplexity=4.06
+  Step  1010: loss=1.0452
+  Step  1020: loss=1.0194
+  Step  1030: loss=0.9996
+  Step  1040: loss=0.9157
+  Step  1050: loss=0.9993
+  Step  1060: loss=1.0335
+  Step  1070: loss=0.9885
+  Step  1080: loss=1.0779
+  Step  1090: loss=1.0103
+  Step  1100: loss=1.0153
+  Step  1110: loss=0.9560
+  Step  1120: loss=1.0728
+  Step  1130: loss=1.0273
+  Step  1140: loss=0.9910
+
+======================================================================
+🎉 TRAINING COMPLETED
+======================================================================
+Total Time: 3:37:37
+📊 Metrics saved to training_history.json and training_history.csv

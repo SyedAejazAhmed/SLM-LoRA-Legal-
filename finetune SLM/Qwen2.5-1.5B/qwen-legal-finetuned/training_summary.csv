@@ -1,0 +1,2 @@
+model_name,training_time_seconds,training_time_formatted,num_epochs,batch_size,learning_rate,lora_r,lora_alpha,lora_target_modules,train_samples,eval_samples,final_train_loss,final_eval_loss,best_eval_loss
+Qwen/Qwen2.5-1.5B,38255.946758031845,10:37:35,20,4,0.0002,16,32,"['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']",909,101,,,1.3348737955093384

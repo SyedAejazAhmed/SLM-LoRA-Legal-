@@ -1,0 +1,71 @@
+{
+  "timestamp": "2026-02-03T01:11:01.290307",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "training": {
+    "model_name": "Qwen/Qwen2.5-1.5B",
+    "training_time_seconds": 38255.946758031845,
+    "training_time_formatted": "10:37:35",
+    "num_epochs": 20,
+    "batch_size": 4,
+    "learning_rate": 0.0002,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "train_samples": 909,
+    "eval_samples": 101,
+    "final_train_loss": null,
+    "final_eval_loss": null,
+    "best_eval_loss": 1.3348737955093384
+  },
+  "evaluation": {
+    "model": "qwen-legal-finetuned",
+    "timestamp": "2026-02-03T01:09:00.315438",
+    "num_samples": 100,
+    "core_metrics": {
+      "exact_match_accuracy": 0.0,
+      "semantic_accuracy": 0.7939087748527527,
+      "precision": 0.23851448695373778,
+      "recall": 0.13072468854184946,
+      "f1_score": 0.16888637007650892,
+      "rouge1": 0.22495179616021166,
+      "rouge2": 0.032373621494420524,
+      "rougeL": 0.14252791436014323,
+      "bert_precision": 0.7917419672012329,
+      "bert_recall": 0.7968167066574097,
+      "bert_f1": 0.7939087748527527
+    },
+    "genai_metrics": {
+      "groundedness_score": 0.16710557377684915,
+      "hallucination_rate": 0.6798175517506718,
+      "faithfulness_score": 0.7939087826013566,
+      "citation_accuracy": 0.83,
+      "reasoning_coherence": 0.6027777777777776
+    },
+    "legal_metrics": {
+      "section_correctness": 0.655,
+      "law_identification_accuracy": 0.645,
+      "procedural_compliance": 0.76,
+      "case_outcome_accuracy": 0.655
+    }
+  },
+  "files_generated": [
+    "./qwen-legal-finetuned/final_model/",
+    "./qwen-legal-finetuned/lora_adapters/",
+    "./qwen-legal-finetuned/training_summary.json",
+    "./qwen-legal-finetuned/training_history.csv",
+    "./results/evaluation_report.json",
+    "./results/predictions_log.json",
+    "./results/metrics_table.csv",
+    "./results/evaluation_plots.png",
+    "./results/test_results.json",
+    "./results/final_metrics_table.csv"
+  ]
+}

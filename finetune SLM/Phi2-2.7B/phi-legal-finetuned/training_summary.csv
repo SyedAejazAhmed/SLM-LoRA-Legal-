@@ -1,0 +1,2 @@
+model_name,training_time_seconds,training_time_formatted,num_epochs,batch_size,learning_rate,lora_r,lora_alpha,train_samples,eval_samples,final_train_loss,final_eval_loss,best_eval_loss
+microsoft/phi-2,13058.564146757126,3:37:38,20,4,0.0002,16,32,909,101,,,1.4012101888656616

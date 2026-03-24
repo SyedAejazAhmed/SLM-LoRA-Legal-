@@ -1,0 +1,307 @@
+file:///merge_adapter.ipynb {"mtime":1770881522660,"ctime":0,"size":9278,"etag":"3fj4emfbl9k9","orphaned":false,"typeId":"notebook/jupyter-notebook/jupyter-notebook"}
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "b4abb122",
+   "metadata": {},
+   "source": [
+    "# 🔗 Merge LoRA Adapters with Gemma-2B Base Model\n",
+    "\n",
+    "This notebook merges your fine-tuned LoRA adapters with the base `google/gemma-2b` model to create a single deployable model.\n",
+    "\n",
+    "**What this does:**\n",
+    "- Loads the base Gemma-2B model (2B parameters)\n",
+    "- Loads your trained LoRA adapters from `gemma-legal-finetuned/final_model/`\n",
+    "- Merges the adapter weights into the base model\n",
+    "- Saves the merged model as a standalone deployable model\n",
+    "\n",
+    "**Note:** Gemma models require HuggingFace authentication. Make sure you have accepted the license at https://huggingface.co/google/gemma-2b"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "4d1f49e4",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Step 1: Install required packages (run once)\n",
+    "!pip install transformers peft accelerate torch safetensors -q"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "8178e171",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Step 2: Import libraries\n",
+    "import torch\n",
+    "from transformers import AutoModelForCausalLM, AutoTokenizer\n",
+    "from peft import PeftModel\n",
+    "import os\n",
+    "\n",
+    "# Check device\n",
+    "device = \"cuda\" if torch.cuda.is_available() else \"cpu\"\n",
+    "print(f\"Using device: {device}\")\n",
+    "print(f\"PyTorch version: {torch.__version__}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "56da5a50",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Step 3: Define paths\n",
+    "BASE_MODEL = \"google/gemma-2b\"  # Use \"google/gemma-2-2b\" for Gemma 2 version\n",
+    "ADAPTER_PATH = \"./gemma-legal-finetuned/final_model\"  # Your LoRA adapters\n",
+    "MERGED_MODEL_PATH = \"./gemma-legal-merged\"  # Output path for merged model\n",
+    "\n",
+    "print(f\"Base model: {BASE_MODEL}\")\n",
+    "print(f\"Adapter path: {ADAPTER_PATH}\")\n",
+    "print(f\"Merged model will be saved to: {MERGED_MODEL_PATH}\")\n",
+    "\n",
+    "# Verify adapter path exists\n",
+    "if os.path.exists(ADAPTER_PATH):\n",
+    "    print(f\"✅ Adapter path found!\")\n",
+    "    print(f\"   Files: {os.listdir(ADAPTER_PATH)}\")\n",
+    "else:\n",
+    "    print(f\"⚠️ Adapter path not found! Make sure training is complete.\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "0cd9e865",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Step 4: Load the base Gemma-2B model\n",
+    "print(\"Loading base model (this may take a few minutes)...\")\n",
+    "\n",
+    "# Note: Gemma requires authentication - make sure you're logged in to HuggingFace\n",
+    "# Run: huggingface-cli login (if not already logged in)\n",
+    "\n",
+    "base_model = AutoModelForCausalLM.from_pretrained(\n",
+    "    BASE_MODEL,\n",
+    "    torch_dtype=torch.float16,\n",
+    "    device_map=\"auto\",\n",
+    "    trust_remote_code=True,\n",
+    "    low_cpu_mem_usage=True\n",
+    ")\n",
+    "\n",
+    "print(f\"✅ Base model loaded successfully!\")\n",
+    "print(f\"Model parameters: {base_model.num_parameters():,}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "ab3a1c6d",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Step 5: Load LoRA adapters and attach to base model\n",
+    "print(\"Loading LoRA adapters...\")\n",
+    "\n",
+    "model_with_adapter = PeftModel.from_pretrained(\n",
+    "    base_model,\n",
+    "    ADAPTER_PATH,\n",
+    "    torch_dtype=torch.float16\n",
+    ")\n",
+    "\n",
+    "print(f\"✅ LoRA adapters loaded from: {ADAPTER_PATH}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "cb750d24",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Step 6: Merge LoRA weights into base model\n",
+    "print(\"Merging LoRA weights into base model...\")\n",
+    "\n",
+    "# This permanently merges the adapter weights into the base model\n",
+    "merged_model = model_with_adapter.merge_and_unload()\n",
+    "\n",
+    "print(f\"✅ Model merged successfully!\")\n",
+    "print(f\"Merged model parameters: {merged_model.num_parameters():,}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "9490ab03",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Step 7: Load tokenizer\n",
+    "print(\"Loading tokenizer...\")\n",
+    "\n",
+    "tokenizer = AutoTokenizer.from_pretrained(ADAPTER_PATH, trust_remote_code=True)\n",
+    "\n",
+    "# Set pad token if not set\n",
+    "if tokenizer.pad_token is None:\n",
+    "    tokenizer.pad_token = tokenizer.eos_token\n",
+    "\n",
+    "print(f\"✅ Tokenizer loaded!\")\n",
+    "print(f\"Vocabulary size: {len(tokenizer):,}\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "59103630",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Step 8: Save the merged model\n",
+    "print(f\"Saving merged model to: {MERGED_MODEL_PATH}\")\n",
+    "os.makedirs(MERGED_MODEL_PATH, exist_ok=True)\n",
+    "\n",
+    "# Save the merged model\n",
+    "merged_model.save_pretrained(\n",
+    "    MERGED_MODEL_PATH,\n",
+    "    safe_serialization=True  # Save as safetensors format\n",
+    ")\n",
+    "\n",
+    "# Save the tokenizer\n",
+    "tokenizer.save_pretrained(MERGED_MODEL_PATH)\n",
+    "\n",
+    "print(f\"✅ Merged model saved successfully!\")\n",
+    "print(f\"\\n📁 Files saved in {MERGED_MODEL_PATH}:\")\n",
+    "for f in os.listdir(MERGED_MODEL_PATH):\n",
+    "    size = os.path.getsize(os.path.join(MERGED_MODEL_PATH, f)) / (1024*1024)\n",
+    "    print(f\"   {f}: {size:.2f} MB\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "00bf5ba9",
+   "metadata": {},
+   "source": [
+    "## 🧪 Test the Merged Model\n",
+    "\n",
+    "Now let's verify the merged model works correctly by running a quick inference test."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "ca19e23f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Step 9: Test the merged model with a legal query\n",
+    "print(\"Testing merged model...\\n\")\n",
+    "\n",
+    "# Sample legal query\n",
+    "test_prompt = \"\"\"Question: What is the punishment for theft under Bharatiya Nyaya Sanhita (BNS)?\n",
+    "\n",
+    "Answer:\"\"\"\n",
+    "\n",
+    "# Tokenize input\n",
+    "inputs = tokenizer(test_prompt, return_tensors=\"pt\").to(device)\n",
+    "\n",
+    "# Generate response\n",
+    "with torch.no_grad():\n",
+    "    outputs = merged_model.generate(\n",
+    "        **inputs,\n",
+    "        max_new_tokens=200,\n",
+    "        temperature=0.7,\n",
+    "        do_sample=True,\n",
+    "        top_p=0.9,\n",
+    "        pad_token_id=tokenizer.pad_token_id\n",
+    "    )\n",
+    "\n",
+    "# Decode and print response\n",
+    "response = tokenizer.decode(outputs[0], skip_special_tokens=True)\n",
+    "print(\"=\" * 50)\n",
+    "print(\"PROMPT:\")\n",
+    "print(test_prompt)\n",
+    "print(\"=\" * 50)\n",
+    "print(\"MODEL RESPONSE:\")\n",
+    "print(response[len(test_prompt):])\n",
+    "print(\"=\" * 50)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "13832713",
+   "metadata": {},
+   "source": [
+    "## 🚀 Load Merged Model (For Future Use)\n",
+    "\n",
+    "Use the code below to load your merged model in any new script/notebook:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "96895e0c",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Template code to load your merged model anywhere\n",
+    "LOAD_CODE = \"\"\"\n",
+    "# Load merged Gemma-2B Legal model\n",
+    "from transformers import AutoModelForCausalLM, AutoTokenizer\n",
+    "import torch\n",
+    "\n",
+    "model_path = \"./gemma-legal-merged\"  # Path to your merged model\n",
+    "\n",
+    "# Load model and tokenizer\n",
+    "model = AutoModelForCausalLM.from_pretrained(\n",
+    "    model_path,\n",
+    "    torch_dtype=torch.float16,\n",
+    "    device_map=\"auto\",\n",
+    "    trust_remote_code=True\n",
+    ")\n",
+    "tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)\n",
+    "\n",
+    "# Ready to use!\n",
+    "\"\"\"\n",
+    "\n",
+    "print(\"📋 Copy this code to load your merged model:\")\n",
+    "print(LOAD_CODE)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "3c37e989",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Step 10: Clean up GPU memory\n",
+    "del base_model\n",
+    "del model_with_adapter\n",
+    "torch.cuda.empty_cache()\n",
+    "\n",
+    "print(\"✅ GPU memory cleared!\")\n",
+    "print(\"\\n\" + \"=\" * 60)\n",
+    "print(\"🎉 MERGE COMPLETE!\")\n",
+    "print(\"=\" * 60)\n",
+    "print(f\"\\nYour merged model is saved at: {MERGED_MODEL_PATH}\")\n",
+    "print(\"\\nNext steps:\")\n",
+    "print(\"  1. Upload to Hugging Face Hub\")\n",
+    "print(\"  2. Convert to GGUF for Ollama/llama.cpp\")\n",
+    "print(\"  3. Export to ONNX for faster inference\")\n",
+    "print(\"  4. Deploy as an API endpoint\")"
+   ]
+  }
+ ],
+ "metadata": {
+  "language_info": {
+   "name": "python"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

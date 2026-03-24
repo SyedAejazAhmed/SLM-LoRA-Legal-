@@ -1,0 +1,33 @@
+{
+  "phi-legal-finetuned": {
+    "model": "phi-legal-finetuned",
+    "timestamp": "2026-02-01T20:30:41.830588",
+    "num_samples": 100,
+    "core_metrics": {
+      "exact_match_accuracy": 0.0,
+      "semantic_accuracy": 0.7966178059577942,
+      "precision": 0.23762522097819683,
+      "recall": 0.14151605544832427,
+      "f1_score": 0.17738920048388873,
+      "rouge1": 0.21980242056768357,
+      "rouge2": 0.027918940055850563,
+      "rougeL": 0.13167381854638271,
+      "bert_precision": 0.792130708694458,
+      "bert_recall": 0.801832914352417,
+      "bert_f1": 0.7966178059577942
+    },
+    "genai_metrics": {
+      "groundedness_score": 0.15911038046485695,
+      "hallucination_rate": 0.6943690695244712,
+      "faithfulness_score": 0.7966177988052369,
+      "citation_accuracy": 0.25,
+      "reasoning_coherence": 0.7066666666666666
+    },
+    "legal_metrics": {
+      "section_correctness": 0.46,
+      "law_identification_accuracy": 0.17,
+      "procedural_compliance": 0.79,
+      "case_outcome_accuracy": 0.59
+    }
+  }
+}
