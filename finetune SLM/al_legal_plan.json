@@ -1,0 +1,77 @@
+{
+  "dataset": {
+    "cpt_text_count": 1114,
+    "sft_pair_count": 5360,
+    "train_pair_count": 5352,
+    "eval_pair_count": 8,
+    "holdout_court": "Delhi high court"
+  },
+  "adaptive_configs": {
+    "qwen": {
+      "model_name": "qwen",
+      "learning_rate": 8e-05,
+      "num_epochs": 4,
+      "warmup_steps": 100,
+      "eval_steps": 100,
+      "save_steps": 100,
+      "max_grad_norm": 0.8,
+      "weight_decay": 0.01,
+      "early_stopping_patience": 3,
+      "early_stopping_threshold": 0.001,
+      "eval_batch_size": 8,
+      "dtype": "bf16",
+      "replay_ratio": 0.1,
+      "train_size": 5352,
+      "adapted_learning_rate": 8e-05,
+      "should_stop": false,
+      "adapted_replay_ratio": 0.1,
+      "trigger_replay_augmentation": false
+    },
+    "phi": {
+      "model_name": "phi",
+      "learning_rate": 4e-05,
+      "num_epochs": 4,
+      "warmup_steps": 100,
+      "eval_steps": 100,
+      "save_steps": 100,
+      "max_grad_norm": 0.8,
+      "weight_decay": 0.01,
+      "early_stopping_patience": 3,
+      "early_stopping_threshold": 0.001,
+      "eval_batch_size": 6,
+      "dtype": "fp16",
+      "replay_ratio": 0.1,
+      "train_size": 5352,
+      "adapted_learning_rate": 4e-05,
+      "should_stop": false,
+      "adapted_replay_ratio": 0.1,
+      "trigger_replay_augmentation": false
+    },
+    "gemma": {
+      "model_name": "gemma",
+      "learning_rate": 5e-05,
+      "num_epochs": 4,
+      "warmup_steps": 100,
+      "eval_steps": 100,
+      "save_steps": 100,
+      "max_grad_norm": 0.8,
+      "weight_decay": 0.01,
+      "early_stopping_patience": 3,
+      "early_stopping_threshold": 0.001,
+      "eval_batch_size": 6,
+      "dtype": "bf16",
+      "replay_ratio": 0.1,
+      "train_size": 5352,
+      "adapted_learning_rate": 5e-05,
+      "should_stop": false,
+      "adapted_replay_ratio": 0.1,
+      "trigger_replay_augmentation": false
+    }
+  },
+  "next_steps": [
+    "Use CPT texts for continual pre-training with replay mixing.",
+    "Use SFT train/eval splits in model notebooks with adaptive configs.",
+    "Stop/adjust when eval loss rises for two consecutive checkpoints.",
+    "Validate merged artifacts before deployment."
+  ]
+}
